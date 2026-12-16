@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bomberman: Data Edition | Luuk</title>
+  <meta name="description" content="Case study: an arcade-themed Power BI dashboard that turns raw game-round logs into player profiles, stage replays and a hall of fame.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:wght@400;600&display=swap">
+  <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="../index.html">Luuk <mark class="todo">[last name]</mark></a>
+      <nav aria-label="Main">
+        <a href="../index.html#work">All work</a>
+        <a href="../index.html#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <header class="case-head">
+      <h1>Bomberman: Data Edition</h1>
+      <p class="lead">An arcade-themed Power BI dashboard that turns raw game-round logs into player profiles, stage replays and a hall of fame.</p>
+      <dl class="facts">
+        <dt>Type</dt>
+        <dd>Class project (CrowdCooked sessions, Fontys ICT)</dd>
+        <dt>Tools</dt>
+        <dd>Power BI, DAX, Python, GIMP, Excel</dd>
+        <dt>My role</dt>
+        <dd>Dashboard concept, design and build in Power BI. <mark class="todo">[add data modelling or requirements if that was yours]</mark></dd>
+        <dt>AI involvement</dt>
+        <dd>AI wrote the Python pipeline scripts and some of the DAX measures, and pushed me towards a bolder design. The dashboard concept, the checking of the data and the findings are mine. <mark class="todo">[adjust to your Me &amp; My Machine wording]</mark></dd>
+        <dt>Data</dt>
+        <dd>Game-round JSON files (round_001 to round_014) from a bootleg Bomberman game built in class</dd>
+      </dl>
+    </header>
+
+    <figure class="hero-video">
+      <video controls muted playsinline preload="metadata" poster="../assets/img/bomberman-poster.jpg">
+        <source src="../assets/video/bomberman-tour.mp4" type="video/mp4">
+        Your browser can't play this video. The page tour below shows the same dashboard as screenshots.
+      </video>
+      <figcaption>Walkthrough of the dashboard: title screen, player profile and credits. <mark class="todo">[replace with the final, captioned recording that also covers Stage Replay, Hall of Fame and Arena Map]</mark></figcaption>
+    </figure>
+
+    <section class="block" aria-labelledby="context">
+      <h2 id="context">Context</h2>
+      <p>The class built a Bomberman game, but nobody had a view of how it was actually played. The only evidence of the game is its exported round files, so the challenge was to make those logs understandable at a glance, as a data product rather than a spreadsheet.</p>
+      <p><mark class="todo">[one sentence on who the users are (classmates? teacher?) and what they wanted to see]</mark></p>
+    </section>
+
+    <section class="block" aria-labelledby="approach">
+      <h2 id="approach">Approach</h2>
+      <ul>
+        <li><strong>Pipeline.</strong> A Python script flattens the round JSONs into CSV tables in a star schema, which feed the Power BI model.</li>
+        <li><strong>Data quality.</strong> The game was made with AI, so fields appear and disappear between JSON files. I documented this in a field presence matrix, as an appendix to my technology evaluation report, instead of silently patching it.</li>
+        <li><strong>Design.</strong> Version 1 was a standard dark dashboard. Version 2 is a pixel-art arcade redesign, with images and icons drawn through SVG data URLs in DAX measures so everything stays inside Power BI.</li>
+        <li><strong>Assets and credits.</strong> Free, attribution-required art (The Noun Project, Open Game Art), edited in GIMP. Credits are tracked in an Excel table that also feeds the Credits page.</li>
+      </ul>
+      <p><mark class="todo">[2 to 3 sentences on why: why a game theme, why a star schema, why data URLs]</mark></p>
+    </section>
+
+    <section class="block" aria-labelledby="result">
+      <h2 id="result">Result</h2>
+      <p>A viewer picks a player and immediately sees their bombs, hits, aggression score, K.O.s, items and moves, a stage-by-stage results table, their nemesis and victim, and bombs per stage. A title screen with a high score leads to the other pages.</p>
+      <p><mark class="todo">[the qualitative outcome: what the class or teacher said or learned from it]</mark></p>
+    </section>
+
+    <section class="block" aria-labelledby="tour">
+      <h2 id="tour">Page tour</h2>
+      <p class="flow">Title screen, then Profile, Stage Replay, Hall of Fame or Arena Map, with Credits and a way back to the title screen from every page.</p>
+      <div class="tour">
+        <figure>
+          <img src="../assets/img/bomberman-title.jpg" width="1280" height="720" alt="Title screen with a menu: Profile, Stage Replay, Hall of Fame, Arena Map, plus a high score and a Credits button" loading="lazy">
+          <figcaption><strong>Title screen</strong>The entry point. It shows the current high score and sends the viewer to the question they care about.</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/bomberman-profile.jpg" width="1280" height="720" alt="Profile page with player statistics, a stage results table, rivals and a bombs-per-stage bar chart" loading="lazy">
+          <figcaption><strong>Profile</strong>How did one player perform across stages, and who are their rivals?</figcaption>
+        </figure>
+        <figure>
+          <img src="../assets/img/bomberman-credits.jpg" width="1280" height="720" alt="Credits page listing each asset with its source and license" loading="lazy">
+          <figcaption><strong>Credits</strong>Who made each asset, and under which license can it be used?</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:1.25rem"><mark class="todo">[add Stage Replay, Hall of Fame and Arena Map with one-line captions]</mark></p>
+    </section>
+
+    <section class="block" aria-labelledby="limits">
+      <h2 id="limits">Power BI limits I worked around</h2>
+      <ul>
+        <li>Text had to be rendered as images to get the pixel-font look.</li>
+        <li>Floating objects inside tables are built from SVG data URL measures combined with other measures.</li>
+        <li>Transparent overlay buttons break hover and press states.</li>
+        <li>Page size limits made some graphics unclear.</li>
+      </ul>
+    </section>
+
+    <section class="block" aria-labelledby="reflection">
+      <h2 id="reflection">Reflection</h2>
+      <p><mark class="todo">[one thing you would do differently]</mark> One idea I have considered is rebuilding the dashboard in HTML to compare it with Power BI, because Power BI needed so many workarounds for the interface.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">All game data comes from a class project. <mark class="todo">[note here if names were anonymized or permission was given]</mark></div>
+  </footer>
+</body>
+</html>
